@@ -1,0 +1,551 @@
+{
+  "deterministic": true,
+  "generated_by": "experiments.compare",
+  "mid_split": {
+    "central": {
+      "arbiter": {
+        "active": [],
+        "confirmed_green": false,
+        "epoch": 0,
+        "host": "host-01",
+        "lease": null,
+        "name": "central",
+        "open_conflicts": [],
+        "unconfirmed_scopes": []
+      },
+      "at": 6,
+      "held": [
+        {
+          "destination": "central",
+          "observation": "A@A:1:clear[*]",
+          "sent_at": 0
+        },
+        {
+          "destination": "central",
+          "observation": "A@A:2:clear[*]",
+          "sent_at": 2
+        },
+        {
+          "destination": "central",
+          "observation": "B@B:1:fault[/data]",
+          "sent_at": 4
+        }
+      ],
+      "observations": {
+        "fault": "B@B:1:fault[/data]",
+        "relation": "concurrent",
+        "stale_green": "A@A:2:clear[*]"
+      },
+      "sites": {
+        "A": {
+          "mode": "central",
+          "note": "central mode keeps no local truth; every measurement must reach the arbiter before it means anything",
+          "provisional": null,
+          "site": "A",
+          "unconfirmed": [
+            {
+              "boundary": "not yet delivered to the arbiter",
+              "observation": {
+                "detail": "A: baseline green",
+                "generation": "A:1",
+                "measured_at": 0,
+                "scope": "*",
+                "seq": 1,
+                "site": "A",
+                "uncertain": false,
+                "verdict": "clear"
+              },
+              "written_at": 0
+            },
+            {
+              "boundary": "not yet delivered to the arbiter",
+              "observation": {
+                "detail": "A: queued green",
+                "generation": "A:2",
+                "measured_at": 2,
+                "scope": "*",
+                "seq": 2,
+                "site": "A",
+                "uncertain": false,
+                "verdict": "clear"
+              },
+              "written_at": 2
+            }
+          ],
+          "unconfirmed_boundary": {
+            "count": 2,
+            "earliest_unconfirmed": 0,
+            "latest_unconfirmed": 2,
+            "meaning": "between these times this site has no outside confirmation; anything the other site decided then is invisible here"
+          }
+        },
+        "B": {
+          "mode": "central",
+          "note": "central mode keeps no local truth; every measurement must reach the arbiter before it means anything",
+          "provisional": null,
+          "site": "B",
+          "unconfirmed": [
+            {
+              "boundary": "not yet delivered to the arbiter",
+              "observation": {
+                "detail": "B: /data fault",
+                "generation": "B:1",
+                "measured_at": 4,
+                "scope": "/data",
+                "seq": 1,
+                "site": "B",
+                "uncertain": false,
+                "verdict": "fault"
+              },
+              "written_at": 4
+            }
+          ],
+          "unconfirmed_boundary": {
+            "count": 1,
+            "earliest_unconfirmed": 4,
+            "latest_unconfirmed": 4,
+            "meaning": "between these times this site has no outside confirmation; anything the other site decided then is invisible here"
+          }
+        }
+      },
+      "sites_must_defer_to_arbiter": true
+    },
+    "independent": {
+      "arbiter": {
+        "active": [],
+        "confirmed_green": false,
+        "epoch": 0,
+        "host": "host-01",
+        "lease": null,
+        "name": "central",
+        "open_conflicts": [],
+        "unconfirmed_scopes": []
+      },
+      "at": 6,
+      "held": [
+        {
+          "destination": "central",
+          "observation": "A@A:1:clear[*]",
+          "sent_at": 0
+        },
+        {
+          "destination": "central",
+          "observation": "A@A:2:clear[*]",
+          "sent_at": 2
+        },
+        {
+          "destination": "central",
+          "observation": "B@B:1:fault[/data]",
+          "sent_at": 4
+        }
+      ],
+      "observations": {
+        "fault": "B@B:1:fault[/data]",
+        "relation": "concurrent",
+        "stale_green": "A@A:2:clear[*]"
+      },
+      "sites": {
+        "A": {
+          "confirmed": [],
+          "mode": "independent",
+          "note": "independent mode retains its own evidence; the provisional state is not a merge and cannot clear anything the other side reported. Only the arbiter can do that.",
+          "provisional": {
+            "detail": "A: queued green",
+            "generation": "A:2",
+            "measured_at": 2,
+            "scope": "*",
+            "seq": 2,
+            "site": "A",
+            "uncertain": false,
+            "verdict": "clear"
+          },
+          "provisional_is_authoritative": false,
+          "site": "A",
+          "unconfirmed": [
+            {
+              "confirmed_at": null,
+              "confirmed_by": "",
+              "observation": {
+                "detail": "A: baseline green",
+                "generation": "A:1",
+                "measured_at": 0,
+                "scope": "*",
+                "seq": 1,
+                "site": "A",
+                "uncertain": false,
+                "verdict": "clear"
+              },
+              "status": "unconfirmed",
+              "written_at": 0
+            },
+            {
+              "confirmed_at": null,
+              "confirmed_by": "",
+              "observation": {
+                "detail": "A: queued green",
+                "generation": "A:2",
+                "measured_at": 2,
+                "scope": "*",
+                "seq": 2,
+                "site": "A",
+                "uncertain": false,
+                "verdict": "clear"
+              },
+              "status": "unconfirmed",
+              "written_at": 2
+            }
+          ],
+          "unconfirmed_boundary": {
+            "count": 2,
+            "earliest_unconfirmed": 0,
+            "latest_unconfirmed": 2,
+            "meaning": "between these times this site has no outside confirmation; anything the other site decided then is invisible here"
+          }
+        },
+        "B": {
+          "confirmed": [],
+          "mode": "independent",
+          "note": "independent mode retains its own evidence; the provisional state is not a merge and cannot clear anything the other side reported. Only the arbiter can do that.",
+          "provisional": {
+            "detail": "B: /data fault",
+            "generation": "B:1",
+            "measured_at": 4,
+            "scope": "/data",
+            "seq": 1,
+            "site": "B",
+            "uncertain": false,
+            "verdict": "fault"
+          },
+          "provisional_is_authoritative": false,
+          "site": "B",
+          "unconfirmed": [
+            {
+              "confirmed_at": null,
+              "confirmed_by": "",
+              "observation": {
+                "detail": "B: /data fault",
+                "generation": "B:1",
+                "measured_at": 4,
+                "scope": "/data",
+                "seq": 1,
+                "site": "B",
+                "uncertain": false,
+                "verdict": "fault"
+              },
+              "status": "unconfirmed",
+              "written_at": 4
+            }
+          ],
+          "unconfirmed_boundary": {
+            "count": 1,
+            "earliest_unconfirmed": 4,
+            "latest_unconfirmed": 4,
+            "meaning": "between these times this site has no outside confirmation; anything the other site decided then is invisible here"
+          }
+        }
+      },
+      "sites_must_defer_to_arbiter": true
+    }
+  },
+  "notes": {
+    "arbitration": "Both retention models delegate the decision to the same Arbiter, so their conflict verdicts agree by construction. The comparison is therefore about what each site can say alone, not about which model wins a vote.",
+    "central": "No local truth. During the split every undelivered measurement is listed as unconfirmed with an explicit receipt boundary, and the site can never name the conflict because it never saw the other side.",
+    "independent": "Own append-only ledger with per-entry confirmed/unconfirmed status and a provisional (never authoritative) maximal local observation. It can prove what it measured and exactly when confirmation stopped, but it still cannot name the other side's claim while cut off."
+  },
+  "scenarios": {
+    "concurrent_both_offline": {
+      "central": {
+        "assertions": {
+          "clear_a_vs_fault_a": "after",
+          "clear_a_vs_fault_b": "concurrent",
+          "confirmed_green": false,
+          "conflict_names_b_fault": true,
+          "fault_a_live": true,
+          "fault_b_live": true,
+          "live_fault_scopes": [
+            "/data",
+            "/logs"
+          ],
+          "open_conflicts": 1
+        },
+        "expectation": "two non-overlapping faults both survive; A's host-wide green, which never saw B's fault, is refused rather than used to clear anything; the open conflict names B's fault and the green as the two sides",
+        "final": {
+          "active": [
+            "A@A:1:fault[/data]",
+            "B@B:1:fault[/logs]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 1
+        }
+      },
+      "independent": {
+        "assertions": {
+          "clear_a_vs_fault_a": "after",
+          "clear_a_vs_fault_b": "concurrent",
+          "confirmed_green": false,
+          "conflict_names_b_fault": true,
+          "fault_a_live": true,
+          "fault_b_live": true,
+          "live_fault_scopes": [
+            "/data",
+            "/logs"
+          ],
+          "open_conflicts": 1
+        },
+        "expectation": "two non-overlapping faults both survive; A's host-wide green, which never saw B's fault, is refused rather than used to clear anything; the open conflict names B's fault and the green as the two sides",
+        "final": {
+          "active": [
+            "A@A:1:fault[/data]",
+            "B@B:1:fault[/logs]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 1
+        }
+      }
+    },
+    "diagnostic_clear_via_lease": {
+      "central": {
+        "assertions": {
+          "applied": true,
+          "confirmed_green": true,
+          "lease_epoch": 1,
+          "no_open_conflicts": 0,
+          "observation_generation": "A:1,B:1"
+        },
+        "expectation": "a clear derived from a *held* right is applied through the observation lane and its generation is recorded",
+        "final": {
+          "active": [
+            "B@A:1,B:1:clear[/data]"
+          ],
+          "confirmed_green": true,
+          "open_conflicts": 0
+        }
+      },
+      "independent": {
+        "assertions": {
+          "applied": true,
+          "confirmed_green": true,
+          "lease_epoch": 1,
+          "no_open_conflicts": 0,
+          "observation_generation": "A:1,B:1"
+        },
+        "expectation": "a clear derived from a *held* right is applied through the observation lane and its generation is recorded",
+        "final": {
+          "active": [
+            "B@A:1,B:1:clear[/data]"
+          ],
+          "confirmed_green": true,
+          "open_conflicts": 0
+        }
+      }
+    },
+    "diagnostic_mutation_right": {
+      "central": {
+        "assertions": {
+          "epoch_final": 2,
+          "fault_still_live": true,
+          "late_ack_not_applied": true,
+          "late_ack_not_clearing": true,
+          "late_answer_state": "expired",
+          "new_epoch_granted": true,
+          "new_epoch_number": 2,
+          "non_holder_refused": true,
+          "overlap_reason_mentions_epoch": true,
+          "overlap_refused": true
+        },
+        "expectation": "overlapping execution right refused; late answer archived but not applied; new epoch issued after lapse; non-holders cannot answer",
+        "final": {
+          "active": [
+            "A@A:1:fault[*]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 0
+        }
+      },
+      "independent": {
+        "assertions": {
+          "epoch_final": 2,
+          "fault_still_live": true,
+          "late_ack_not_applied": true,
+          "late_ack_not_clearing": true,
+          "late_answer_state": "expired",
+          "new_epoch_granted": true,
+          "new_epoch_number": 2,
+          "non_holder_refused": true,
+          "overlap_reason_mentions_epoch": true,
+          "overlap_refused": true
+        },
+        "expectation": "overlapping execution right refused; late answer archived but not applied; new epoch issued after lapse; non-holders cannot answer",
+        "final": {
+          "active": [
+            "A@A:1:fault[*]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 0
+        }
+      }
+    },
+    "fault_then_later_green": {
+      "central": {
+        "assertions": {
+          "all_conflicts_closed": true,
+          "confirmed_green": true,
+          "follows_fault": "after",
+          "journal_has_closer": true,
+          "open_conflicts": 0,
+          "repaired_generation": "A:3,B:1"
+        },
+        "expectation": "the fault raised during the split is cleared only by a green that causally follows it; the conflict closes with the resolver named",
+        "final": {
+          "active": [
+            "A@A:3,B:1:clear[/data/mnt]"
+          ],
+          "confirmed_green": true,
+          "open_conflicts": 0
+        }
+      },
+      "independent": {
+        "assertions": {
+          "all_conflicts_closed": true,
+          "confirmed_green": true,
+          "follows_fault": "after",
+          "journal_has_closer": true,
+          "open_conflicts": 0,
+          "repaired_generation": "A:3,B:1"
+        },
+        "expectation": "the fault raised during the split is cleared only by a green that causally follows it; the conflict closes with the resolver named",
+        "final": {
+          "active": [
+            "A@A:3,B:1:clear[/data/mnt]"
+          ],
+          "confirmed_green": true,
+          "open_conflicts": 0
+        }
+      }
+    },
+    "late_green_after_fault": {
+      "central": {
+        "assertions": {
+          "confirmed_green": false,
+          "fault_generation": "A:1,B:1",
+          "fault_live": true,
+          "green_clock_relation": "concurrent",
+          "open_conflicts": 1,
+          "stale_clear_refused": true,
+          "stale_green_generation": "A:2"
+        },
+        "expectation": "the fault stays live; the queued green is refused, not merged; the conflict is named and points at both sides",
+        "final": {
+          "active": [
+            "B@A:1,B:1:fault[/data/mnt]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 1
+        }
+      },
+      "independent": {
+        "assertions": {
+          "confirmed_green": false,
+          "fault_generation": "A:1,B:1",
+          "fault_live": true,
+          "green_clock_relation": "concurrent",
+          "open_conflicts": 1,
+          "stale_clear_refused": true,
+          "stale_green_generation": "A:2"
+        },
+        "expectation": "the fault stays live; the queued green is refused, not merged; the conflict is named and points at both sides",
+        "final": {
+          "active": [
+            "B@A:1,B:1:fault[/data/mnt]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 1
+        }
+      }
+    },
+    "recovery_audit": {
+      "central": {
+        "assertions": {
+          "all_conflicts_have_result": true,
+          "conflict_count": 1,
+          "final_confirmed": true,
+          "final_open_conflicts": 0,
+          "journal_events": 9,
+          "refusals_recorded": 2,
+          "resolver_named": true,
+          "stale_recorded": 0
+        },
+        "expectation": "after recovery the journal explains every conflict: who opened it, which claim was retained, and the exact claim that settled it; no refused clear is missing from the record",
+        "final": {
+          "active": [
+            "A@A:3,B:1:clear[/data]"
+          ],
+          "confirmed_green": true,
+          "open_conflicts": 0
+        }
+      },
+      "independent": {
+        "assertions": {
+          "all_conflicts_have_result": true,
+          "conflict_count": 1,
+          "final_confirmed": true,
+          "final_open_conflicts": 0,
+          "journal_events": 9,
+          "refusals_recorded": 2,
+          "resolver_named": true,
+          "stale_recorded": 0
+        },
+        "expectation": "after recovery the journal explains every conflict: who opened it, which claim was retained, and the exact claim that settled it; no refused clear is missing from the record",
+        "final": {
+          "active": [
+            "A@A:3,B:1:clear[/data]"
+          ],
+          "confirmed_green": true,
+          "open_conflicts": 0
+        }
+      }
+    },
+    "split_scope_green_over_global_fault": {
+      "central": {
+        "assertions": {
+          "destination_order": {
+            "A": true,
+            "B": true,
+            "central": true
+          },
+          "hostwide_fault_live": true,
+          "open_conflicts": 1,
+          "scoped_green_is_clear": true
+        },
+        "expectation": "a narrower green never clears a broader concurrent fault; scope can break a tie among faults, not override causality",
+        "final": {
+          "active": [
+            "B@B:1:fault[*]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 1
+        }
+      },
+      "independent": {
+        "assertions": {
+          "destination_order": {
+            "A": true,
+            "B": true,
+            "central": true
+          },
+          "hostwide_fault_live": true,
+          "open_conflicts": 1,
+          "scoped_green_is_clear": true
+        },
+        "expectation": "a narrower green never clears a broader concurrent fault; scope can break a tie among faults, not override causality",
+        "final": {
+          "active": [
+            "B@B:1:fault[*]"
+          ],
+          "confirmed_green": false,
+          "open_conflicts": 1
+        }
+      }
+    }
+  }
+}
